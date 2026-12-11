@@ -1,0 +1,49 @@
+name: Editar video
+
+# Lo activa Harvey (repository_dispatch) cuando Tomás sube un video o fotos.
+# También se puede lanzar a mano desde la pestaña Actions con el número del trabajo.
+on:
+  repository_dispatch:
+    types: [editar-video]
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Número del trabajo en la tabla videos"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  editar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: video-${{ github.event.client_payload.video_id || inputs.video_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fontconfig
+
+      - name: Instalar dependencias
+        run: npm ci --omit=dev --ignore-scripts
+
+      - name: Editar
+        run: node worker/procesar.mjs
+        env:
+          VIDEO_ID: ${{ github.event.client_payload.video_id || inputs.video_id }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}

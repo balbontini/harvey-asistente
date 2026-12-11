@@ -1,0 +1,109 @@
+/* Base común. La identidad visual completa está en interfaz.css. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Orbe del login */
+.orbe {
+  display: block;
+  max-width: 60vw;
+  height: auto !important;
+  aspect-ratio: 1;
+}
+
+/* Holograma SVG: respaldo del avatar 3D cuando no hay WebGL */
+.holo {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 300 / 330;
+  --voz: 0;
+}
+.holo-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.holo-figura {
+  transform-origin: 150px 300px;
+  animation: holo-flota 6s ease-in-out infinite;
+  opacity: calc(0.86 + var(--voz) * 0.3);
+}
+.holo-base {
+  transform-origin: 150px 306px;
+  animation: holo-anillo 3s ease-in-out infinite;
+}
+.holo-barrido {
+  animation: holo-barrer 4s linear infinite;
+}
+.holo-ojo {
+  animation: holo-parpadeo 5s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.holo-boca {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(calc(1 + var(--voz) * 6));
+}
+.holo-escuchando .holo-figura {
+  animation-duration: 2.4s;
+}
+.holo-pensando .holo-barrido {
+  animation-duration: 1.4s;
+}
+.holo::after {
+  content: "";
+  position: absolute;
+  inset: 8% 10% 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tono) 28%, transparent) 0%, transparent 65%);
+  z-index: -1;
+  filter: blur(10px);
+  transform: scale(calc(1 + var(--voz) * 0.25));
+}
+@keyframes holo-flota {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes holo-anillo {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes holo-barrer {
+  from { transform: translateY(0); }
+  to { transform: translateY(300px); }
+}
+@keyframes holo-parpadeo {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-figura, .holo-base, .holo-barrido, .holo-ojo { animation: none; }
+}

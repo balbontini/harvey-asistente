@@ -1,0 +1,55 @@
+# --- Secretos: NUNCA se suben ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+google/secreto.js
+contexto/
+
+# Sesiones, tokens y datos locales
+.vercel/
+.clasp.json
+.clasprc.json
+*.token
+*.session
+sesiones/
+tokens/
+
+# Registros
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Audios y videos generados
+muestras-voz/
+propuestas/voces/
+*.mp3
+*.wav
+*.m4a
+salidas/
+
+# Dependencias y builds
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python (por si se agrega alguna herramienta)
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
